@@ -427,15 +427,15 @@
     .duty-time-chip {
       display: inline-flex;
       align-items: center;
-      gap: 4px;
+      gap: 5px;
       background: var(--gold-bg);
-      color: #7A4B00;
-      border: 1px solid #F2D37D;
-      padding: 2px 8px;
-      border-radius: 6px;
-      font-size: 11.5px;
+      color: var(--maroon-dark);
+      border: 1px solid #E5B94C;
+      padding: 3px 9px;
+      border-radius: 7px;
+      font-size: 12px;
       font-weight: 800;
-      margin-bottom: 4px;
+      margin-bottom: 5px;
     }
     .duty-name { font-size: 13.5px; font-weight: 700; color: var(--text); }
     .duty-owner { font-size: 12px; color: var(--maroon); font-weight: 600; margin-top: 2px; }
@@ -1162,7 +1162,7 @@
   <div class="toast" id="toast"></div>
 
   <script>
-    const STORAGE_KEY = 'piritha_2026_final_v6';
+    const STORAGE_KEY = 'piritha_2026_final_v9';
 
     const DEFAULT_STATE = {
       masterEmail: 'shraddhatv@gmail.com',
@@ -1199,10 +1199,10 @@
           startISO: '2026-12-31T16:00:00',
           endISO: '2026-12-31T17:30:00',
           duties: [
+            { label: 'සම්බන්ධීකරණය', contactIds: ['c_nayana'] },
             { time: '1:00 PM – 3:30 PM', label: 'වන්දනා කරන ස්ථානය සූදානම් කිරීම (ආසන පැනවීම, මෙට්ට සහ ඩෙකරේෂන්)', contactIds: ['c_upul', 'c_anil'] },
             { time: '3:30 PM – 4:00 PM', label: 'පූජාව සැකසීම & පාවඩ එලීම', contactIds: ['c_nirodhananda'] },
-            { time: '3:30 PM', label: 'VIP පිරිස සූදානම් කරගැනීම', contactIds: ['c_prasad'] },
-            { time: '1:00 PM – 5:30 PM', label: 'සම්බන්ධීකරණය', contactIds: ['c_nayana'] }
+            { time: '3:30 PM', label: 'VIP පිරිස සූදානම් කරගැනීම', contactIds: ['c_prasad'] }
           ]
         },
         {
@@ -1212,7 +1212,8 @@
           startISO: '2026-12-31T18:00:00',
           endISO: '2026-12-31T20:00:00',
           duties: [
-            { time: '12:00 AM – 3:30 PM (අවසානය: 5:30 PM)', label: 'ධර්මාසනය, මල් සැරසිලි හා පසුතලය', contactIds: ['c_upul', 'c_anil'] },
+            { label: 'සම්බන්ධීකරණය', contactIds: ['c_nayana'] },
+            { time: '12:00 AM – 3:30 PM (End 5:30 PM)', label: 'ධර්මාසනය, මල් සැරසිලි හා පසුතලය', contactIds: ['c_upul', 'c_anil'] },
             { time: '3:30 PM – 5:30 PM', label: 'VIP ආසන පැනවීම', contactIds: ['c_amila'] },
             { time: '5:30 PM', label: 'දැහැත් වට්ටිය, මල් වට්ටිය හා පිරිකර', contactIds: ['c_pathum'] },
             { time: '6:15 PM', label: 'පුණ්‍යවර්ජනා වීඩියෝව', contactIds: ['c_chamila'] }
@@ -1225,6 +1226,7 @@
           startISO: '2026-12-31T21:00:00',
           endISO: '2027-01-01T05:00:00',
           duties: [
+            { label: 'සම්බන්ධීකරණය', contactIds: ['c_nayana'] },
             { time: '12:00 AM – 5:30 PM', label: 'පිරිත් මණ්ඩපය, කංචුක, ගොක්කොළ හා පහන් පැල', contactIds: ['c_upul', 'c_anil'] },
             { time: '10:00 AM – 3:00 PM', label: 'අසපුව වටා පිරිත් නූල් ඇදීම', contactIds: ['c_anil'] },
             { time: '8:40 PM – 8:50 PM', label: 'VIP කටයුතු', contactIds: ['c_prasad'] },
@@ -1238,7 +1240,8 @@
           startISO: '2027-01-01T05:00:00',
           endISO: '2027-01-01T06:00:00',
           duties: [
-            { time: '4:50 AM – 5:00 AM', label: 'පාවඩ එලීම & මුතුකුඩ ඇල්ලීම', contactIds: ['c_nirodhananda'] },
+            { label: 'සම්බන්ධීකරණය', contactIds: ['c_nayana'] },
+            { time: '4:50 AM', label: 'පාවඩ එලීම & මුතුකුඩ ඇල්ලීම', contactIds: ['c_nirodhananda'] },
             { time: '4:30 AM', label: 'පුණ්‍යානුමෝදනාව', contactIds: ['c_ranga'] }
           ]
         },
@@ -1249,6 +1252,7 @@
           startISO: '2027-01-01T06:00:00',
           endISO: '2027-01-01T07:00:00',
           duties: [
+            { label: 'සම්බන්ධීකරණය', contactIds: ['c_nayana'] },
             { time: '6:00 AM', label: 'පිරිත් නූල් සහ පැන් බෙදාදීම', contactIds: ['c_sanjeeva'] }
           ]
         }
