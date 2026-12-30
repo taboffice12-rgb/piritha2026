@@ -1461,8 +1461,8 @@
     const MASTER_EMAIL = "shraddhatv@gmail.com";
     const MASTER_PASS_KEY = "piritha2026_master_password";
     const DEFAULT_MASTER_PASSWORD = "1072";
-    const STORAGE_KEY = "piritha2026_state_v1";
-    const LEGACY_STORAGE_KEYS = ["piritha2026_data", "piritha_2026_state", "pirithaState"];
+    const STORAGE_KEY = "piritha2026_state_v2";
+    const LEGACY_STORAGE_KEYS = ["piritha2026_state_v1", "piritha2026_data", "piritha_2026_state", "pirithaState"];
     const MASTER_SESSION_KEY = "piritha2026_master_unlocked";
 
     const DEFAULT_STATE = {
@@ -1473,14 +1473,14 @@
         { id: "c_nirodhananda", name: "පින්වත් නිරෝධානන්ද ස්වාමීන්වහන්සේ (කඩුවෙල අසපුව)", role: "පූජාව සැකසීම සහ පාවඩ එලීම (Religious Guidance)", phone: "0768255711", whatsapp: "94768255711", status: "active" },
         { id: "c_prasad", name: "ප්‍රසාද් මහතා", role: "VIP සම්බන්ධීකරණය", phone: "0705996032", whatsapp: "94705996032", status: "active" },
         { id: "c_sasindu", name: "සසිදු මහතා", role: "ස්වාමීන් වහන්සේලා වැඩමවීම (Monk Escort)", phone: "0717753446", whatsapp: "94717753446", status: "active" },
-        { id: "c_amila", name: "අමිල මහතා (ලක්විරු කණ්ඩායම)", role: "ධර්ම දේශනාව — VIP ආසන පැනවීම සහ පහන්", phone: "0712328983", whatsapp: "94712328983", status: "active" },
+        { id: "c_amila", name: "අමිල මහතා (ලක්විරු කණ්ඩායම)", role: "ධර්ම දේශනාව & පිරිත — VIP ආසන සහ සාමාන්‍ය ආසන සැකසීම සහ පහන්", phone: "0712328983", whatsapp: "94712328983", status: "active" },
         { id: "c_pathum", name: "පැතුම් මහතා", role: "දැහැත් වට්ටිය, මල් වට්ටිය හා පිරිකර", phone: "0714736484", whatsapp: "94714736484", status: "active" },
         { id: "c_chamila", name: "චමිල මහතා", role: "පුණ්‍යවර්ජනා වීඩියෝව", phone: "0702279619", whatsapp: "94702279619", status: "active" },
         { id: "c_sanjeeva", name: "සංජීව මහතා", role: "පිරිත් නූල් සහ පිරිත් පැන් බෙදාදීම", phone: "0712328879", whatsapp: "94712328879", status: "active" },
         { id: "c_lakshitha", name: "ලක්ෂිත මහතා", role: "පිරිත සඳහා පිරිකර සැකසීම", phone: "0714371522", whatsapp: "94714371522", status: "active" },
-        { id: "c_ranga", name: "රංග මහතා", role: "පුණ්‍යානුමෝදනාව සැකසීම (Broadcast & Media)", phone: "0717755725", whatsapp: "94717755725", status: "active" },
+        { id: "c_ranga", name: "රංග මහතා", role: "පුණ්‍යානුමෝදනාව සැකසීම (Broadcast & Media — Punyanumodanawa)", phone: "0717755725", whatsapp: "94717755725", status: "active" },
         { id: "c_sisira", name: "සිසිර මහතා", role: "නිවේදක (Production Team)", phone: "0710715292", whatsapp: "94710715292", status: "active" },
-        { id: "c_amith", name: "අමිත් මහතා", role: "නිෂ්පාදක (Production Team)", phone: "0772737494", whatsapp: "94772737494", status: "active" },
+        { id: "c_amith", name: "අමිත් මහතා", role: "නිෂ්පාදක — Broadcast Production (Producer)", phone: "0772737494", whatsapp: "94772737494", status: "active" },
         { id: "c_mahesh", name: "මහේෂ් මහතා", role: "සහකාර නිෂ්පාදක (Production Team)", phone: "0711292127", whatsapp: "94711292127", status: "active" },
         { id: "c_gilanpasa", name: "ගිලන්පස සහ උපස්ථාන කණ්ඩායම", role: "ගිලන්පස සහ ස්වාමීන් වහන්සේලා උපස්ථානය", phone: "", whatsapp: "", status: "missing" },
         { id: "c_kiripidu", name: "කිරිපිඬු පූජා කණ්ඩායම", role: "කිරිපිඬු පූජාව සූදානම් කිරීම", phone: "", whatsapp: "", status: "missing" },
@@ -1509,6 +1509,7 @@
             { time: "3:30 PM", task: "පූජාව සැකසීම", contacts: ["c_nandani_amma"] },
             { time: "3:30 PM", task: "පාවඩ එලීම", contacts: ["c_sanjeeva_asa"] },
             { time: "3:30 PM", task: "VIP පිරිස සූදානම් කරගැනීම", contacts: ["c_prasad"] },
+            { time: "3:30 PM", task: "පුණ්‍යානුමෝදනාව සැකසීම සහ අමිත් මහතාට ලබාදීම", contacts: ["c_ranga", "c_amith"] },
             { time: "3:50 PM", task: "Audio Check — මයික් සහ සවුන්ඩ් පරීක්ෂාව", contacts: ["c_madhupa"] },
             { time: "3:55 PM", task: "ස්වාමීන් වහන්සේලා වැඩමවීම", contacts: ["c_sanjeeva_asa"] }
           ],
@@ -1523,8 +1524,9 @@
           duties: [
             { time: "", task: "සම්බන්ධීකරණය", contacts: ["c_nayana"] },
             { time: "12:00 AM – 3:30 PM (End 5:30 PM)", task: "ධර්මාසනය, මල් සැරසිලි හා පසුතලය", contacts: ["c_eranda"] },
-            { time: "3:30 PM – 5:30 PM", task: "VIP ආසන පැනවීම", contacts: ["c_amila"] },
+            { time: "3:30 PM – 5:30 PM", task: "VIP ආසන සහ සාමාන්‍ය ආසන සැකසීම", contacts: ["c_amila"] },
             { time: "5:30 PM", task: "දැහැත් වට්ටිය, මල් වට්ටිය හා පිරිකර", contacts: ["c_pathum"] },
+            { time: "5:30 PM", task: "පුණ්‍යානුමෝදනාව සැකසීම සහ අමිත් මහතාට ලබාදීම", contacts: ["c_ranga", "c_amith"] },
             { time: "5:30 PM", task: "Audio Check — මයික් සහ සවුන්ඩ් පරීක්ෂාව", contacts: ["c_madhupa"] },
             { time: "5:55 PM", task: "ස්වාමීන් වහන්සේලා වැඩමවීම", contacts: ["c_sasindu", "c_thilina"] },
             { time: "5:55 PM", task: "පා දෝවනය", contacts: ["c_sanjeeva_asa"] },
@@ -1544,6 +1546,8 @@
             { time: "12:00 AM – 5:30 PM", task: "මල් පැල / එළියේ මල් පැල සෑදීම", contacts: ["c_upul", "c_eranda"] },
             { time: "12:00 AM – 5:30 PM", task: "පිරිත් මණ්ඩපය, ගොක්කොළ හා පහන් පැල", contacts: ["c_upul", "c_eranda"] },
             { time: "10:00 AM – 3:00 PM", task: "අසපුව වටා පිරිත් නූල් ඇදීම", contacts: ["c_anil"] },
+            { time: "8:00 PM", task: "පිරිත සඳහා පිරිකර සැකසීම", contacts: ["c_lakshitha"] },
+            { time: "8:30 PM", task: "පුණ්‍යානුමෝදනාව සැකසීම සහ අමිත් මහතාට ලබාදීම", contacts: ["c_ranga", "c_amith"] },
             { time: "8:40 PM – 8:50 PM", task: "VIP කටයුතු", contacts: ["c_prasad"] },
             { time: "8:45 PM", task: "Audio Check — මයික් සහ සවුන්ඩ් පරීක්ෂාව", contacts: ["c_madhupa"] },
             { time: "8:50 PM", task: "ස්වාමීන් වහන්සේලා වැඩමවීම", contacts: ["c_sasindu", "c_thilina"] },
@@ -1562,6 +1566,7 @@
           endISO: "2027-01-01T06:00:00",
           duties: [
             { time: "", task: "සම්බන්ධීකරණය", contacts: ["c_nayana"] },
+            { time: "4:45 AM", task: "පුණ්‍යානුමෝදනාව සැකසීම සහ අමිත් මහතාට ලබාදීම", contacts: ["c_ranga", "c_amith"] },
             { time: "4:50 AM", task: "කිරිපිඬු පූජාව සූදානම් කිරීම", contacts: ["c_nandani_amma"] }
           ],
           productionTeam: { time: "4:55 AM", announcer: "c_sisira", producer: "c_amith", assistant: "c_mahesh" }
@@ -1619,7 +1624,8 @@
           title: "පාවඩ එලීම", contacts: ["c_sanjeeva_asa"], started: false, completed: false, notes: "", subItems: []
         },
         { id: "t3", seg: "seg1", sortISO: "2026-12-31T15:30:00", displayTime: "3:30 PM", title: "VIP පිරිස සූදානම් කරගැනීම", contacts: ["c_prasad"], started: false, completed: false, notes: "", subItems: [] },
-        { id: "t12", seg: "seg2", sortISO: "2026-12-31T15:30:00", displayTime: "3:30 PM – 5:30 PM", title: "VIP ආසන පැනවීම", contacts: ["c_amila"], started: false, completed: false, notes: "", subItems: [] },
+        { id: "t_ranga_seg1", seg: "seg1", sortISO: "2026-12-31T15:30:00", displayTime: "3:30 PM", title: "පුණ්‍යානුමෝදනාව සැකසීම සහ අමිත් මහතාට ලබාදීම", contacts: ["c_ranga", "c_amith"], started: false, completed: false, notes: "වැඩසටහනට පෙර නිෂ්පාදක අමිත් මහතාට භාරදීම", subItems: [] },
+        { id: "t12", seg: "seg2", sortISO: "2026-12-31T15:30:00", displayTime: "3:30 PM – 5:30 PM", title: "VIP ආසන සහ සාමාන්‍ය ආසන සැකසීම (VIP & Normal Seating)", contacts: ["c_amila"], started: false, completed: false, notes: "", subItems: [] },
         {
           id: "t6", seg: "seg1", sortISO: "2026-12-31T15:45:00", displayTime: "3:45 PM",
           title: "Production Team (On Location) — නිවේදක: සිසිර | නිෂ්පාදක: අමිත් | සහකාර: මහේෂ්", contacts: ["c_sisira", "c_amith", "c_mahesh"], started: false, completed: false, notes: "",
@@ -1647,13 +1653,17 @@
         },
         {
           id: "t13", seg: "seg2", sortISO: "2026-12-31T17:30:00", displayTime: "5:30 PM",
-          title: "දැහැත් වට්ටිය, මල් වට්ටිය හා පිරිකර", contacts: ["c_pathum"], started: false, completed: false, notes: "",
+          title: "දැහැත් වට්ටිය, මල් වට්ටිය හා පිරිකර (පිරිකර 4, අටපිරිකර 3, විශේෂ පිරිකර 1)", contacts: ["c_pathum"], started: false, completed: false,
+          notes: "පිරිකර — 4 | අටපිරිකර — 3 | විශේෂ පිරිකර — 1",
           subItems: [
             { label: "දැහැත් වට්ටිය", done: false },
             { label: "මල් වට්ටිය", done: false },
-            { label: "පිරිකර", done: false }
+            { label: "පිරිකර — 4", done: false },
+            { label: "අටපිරිකර — 3", done: false },
+            { label: "විශේෂ පිරිකර — 1", done: false }
           ]
         },
+        { id: "t_ranga_seg2", seg: "seg2", sortISO: "2026-12-31T17:30:00", displayTime: "5:30 PM", title: "පුණ්‍යානුමෝදනාව සැකසීම සහ අමිත් මහතාට ලබාදීම", contacts: ["c_ranga", "c_amith"], started: false, completed: false, notes: "ධර්ම දේශනාවට පෙර අමිත් මහතාට භාරදීම", subItems: [] },
         {
           id: "t14", seg: "seg2", sortISO: "2026-12-31T17:45:00", displayTime: "5:45 PM",
           title: "Production Team (On Location) — නිවේදක: ලකිඳු | නිෂ්පාදක: අමිත් | සහකාර: මහේෂ්", contacts: ["c_lakindu", "c_amith", "c_mahesh"], started: false, completed: false, notes: "",
@@ -1676,6 +1686,8 @@
         { id: "t15_padonaya", seg: "seg2", sortISO: "2026-12-31T17:55:00", displayTime: "5:55 PM", title: "පා දෝවනය", contacts: ["c_sanjeeva_asa"], started: false, completed: false, notes: "", subItems: [] },
         { id: "t15_c", seg: "seg2", sortISO: "2026-12-31T18:00:00", displayTime: "6:00 PM", title: "ධර්ම දේශනාවේදී ස්වාමීන් වහන්සේට මල් වට්ටිය ලබා දීම", contacts: ["c_mal_wattiya"], started: false, completed: false, notes: "", subItems: [] },
         { id: "t16", seg: "seg2", sortISO: "2026-12-31T18:15:00", displayTime: "6:15 PM", title: "පුණ්‍යානුමෝදනා වීඩියෝව ලැබීම", contacts: ["c_chamila"], started: false, completed: false, notes: "", subItems: [] },
+        { id: "t_lakshitha_seg3", seg: "seg3", sortISO: "2026-12-31T20:00:00", displayTime: "8:00 PM", title: "පිරිත සඳහා පිරිකර සැකසීම", contacts: ["c_lakshitha"], started: false, completed: false, notes: "", subItems: [] },
+        { id: "t_ranga_seg3", seg: "seg3", sortISO: "2026-12-31T20:30:00", displayTime: "8:30 PM", title: "පුණ්‍යානුමෝදනාව සැකසීම සහ අමිත් මහතාට ලබාදීම", contacts: ["c_ranga", "c_amith"], started: false, completed: false, notes: "සෙත් පිරිත් සජ්ඣායනයට පෙර අමිත් මහතාට භාරදීම", subItems: [] },
         { id: "t24", seg: "seg3", sortISO: "2026-12-31T20:40:00", displayTime: "8:40 PM – 8:50 PM", title: "VIP කටයුතු", contacts: ["c_prasad"], started: false, completed: false, notes: "", subItems: [] },
         { id: "t25", seg: "seg3", sortISO: "2026-12-31T20:50:00", displayTime: "2026-12-31 8:50 PM", title: "දැහැත් වට්ටිය පූජා කර පිරිතට ආරාධනා කිරීම", contacts: ["c_director"], started: false, completed: false, notes: "", subItems: [] },
         { id: "t25_b", seg: "seg3", sortISO: "2026-12-31T20:50:00", displayTime: "2026-12-31 8:50 PM", title: "ස්වාමීන් වහන්සේලා වැඩමවීම", contacts: ["c_sasindu", "c_thilina"], started: false, completed: false, notes: "", subItems: [] },
@@ -1759,6 +1771,7 @@
             { label: "Short Eats", done: false }
           ]
         },
+        { id: "t_ranga_seg4", seg: "seg4", sortISO: "2027-01-01T04:45:00", displayTime: "4:45 AM", title: "පුණ්‍යානුමෝදනාව සැකසීම සහ අමිත් මහතාට ලබාදීම", contacts: ["c_ranga", "c_amith"], started: false, completed: false, notes: "කිරිපිඬු පූජාවට පෙර අමිත් මහතාට භාරදීම", subItems: [] },
         { id: "t31", seg: "seg4", sortISO: "2027-01-01T04:50:00", displayTime: "2027-01-01 4:50 AM", title: "කිරිපිඬු පූජාව සූදානම් කිරීම", contacts: ["c_nandani_amma"], started: false, completed: false, notes: "", subItems: [] },
         {
           id: "t32", seg: "seg4", sortISO: "2027-01-01T04:55:00", displayTime: "2027-01-01 4:55 AM",
