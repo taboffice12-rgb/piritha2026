@@ -535,6 +535,54 @@
       border-color: #EBC980;
     }
 
+    /* Active duty currently happening across any segment */
+    .duty-item.duty-live {
+      background: linear-gradient(135deg, #DCFCE7 0%, #BBF7D0 100%);
+      border: 2px solid #16A34A;
+      box-shadow: 0 0 0 4px rgba(22, 163, 74, 0.18), 0 4px 12px rgba(22, 101, 52, 0.15);
+      animation: dutyLivePulse 2.2s infinite ease-in-out;
+    }
+
+    @keyframes dutyLivePulse {
+      0%, 100% { box-shadow: 0 0 0 3px rgba(22, 163, 74, 0.18), 0 4px 12px rgba(22, 101, 52, 0.14); }
+      50% { box-shadow: 0 0 0 6px rgba(34, 197, 94, 0.30), 0 6px 16px rgba(22, 101, 52, 0.24); }
+    }
+
+    .duty-item.duty-live .contact-row {
+      background: rgba(255, 255, 255, 0.88);
+      border-color: #4ADE80;
+    }
+
+    .duty-item.duty-live .duty-task {
+      color: #14532D;
+    }
+
+    .session-card.status-prep-active {
+      border: 2px solid #16A34A;
+      box-shadow: 0 0 0 3px rgba(22, 163, 74, 0.12), var(--shadow-sm);
+    }
+
+    .duty-live-badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 4px;
+      padding: 2px 8px;
+      border-radius: 999px;
+      font-size: 11px;
+      font-weight: 800;
+      background: #166534;
+      color: #FFFDF8;
+      border: 1px solid #14532D;
+      white-space: nowrap;
+    }
+
+    .agenda-controls-bar {
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+      margin-bottom: 14px;
+    }
+
     .duty-top {
       display: flex;
       flex-wrap: wrap;
@@ -1398,6 +1446,14 @@
         <button id="shareLinkAgendaBtn" class="btn btn-gold" type="button">🔗 Share Public Link</button>
         <button id="addSessionBtn" class="btn btn-primary" type="button">+ Add Session</button>
       </div>
+      <!-- Viewer & Master Agenda Controls: Time Order Toggle + Segment Selector -->
+      <div class="agenda-controls-bar">
+        <div class="toggle-group">
+          <button id="agendaViewSessionBtn" class="toggle-opt active" type="button">📂 Session අනුව</button>
+          <button id="agendaViewTimeBtn" class="toggle-opt" type="button">⏱️ වෙලාවේ අනුපිළිවෙලට</button>
+        </div>
+        <div id="agendaSegFilterRow" class="chips-row"></div>
+      </div>
       <div id="agendaList"></div>
     </section>
 
@@ -1465,8 +1521,8 @@
     const MASTER_EMAIL = "shraddhatv@gmail.com";
     const MASTER_PASS_KEY = "piritha2026_master_password";
     const DEFAULT_MASTER_PASSWORD = "1072";
-    const STORAGE_KEY = "piritha2026_state_v2";
-    const LEGACY_STORAGE_KEYS = ["piritha2026_state_v1", "piritha2026_data", "piritha_2026_state", "pirithaState"];
+    const STORAGE_KEY = "piritha2026_state_v5";
+    const LEGACY_STORAGE_KEYS = ["piritha2026_state_v4", "piritha2026_state_v3", "piritha2026_state_v2", "piritha2026_state_v1", "piritha2026_data", "piritha_2026_state", "pirithaState"];
     const MASTER_SESSION_KEY = "piritha2026_master_unlocked";
 
     const DEFAULT_STATE = {
@@ -1493,12 +1549,12 @@
         { id: "c_director", name: "අධ්‍යක්ෂ මණ්ඩලය", role: "පිරිතට දැහැත් වට්ටිය පූජා කර ආරාධනා කිරීම", phone: "", whatsapp: "", status: "missing" },
         { id: "c_mal_wattiya", name: "මල් වට්ටිය ලබා දෙන කණ්ඩායම / පුද්ගලයා", role: "ධර්ම දේශනාවේදී ස්වාමීන් වහන්සේට මල් වට්ටිය ලබා දීම", phone: "", whatsapp: "", status: "missing" },
         { id: "c_eranda", name: "එරන්ද මහතා", role: "පිරිත — මල් පැල / එළියේ මල් පැල සෑදීම", phone: "0702028793", whatsapp: "94702028793", status: "active" },
-        { id: "c_sanjeeva_asa", name: "සන්ජීව ASA", role: "වැඩසටහන් සම්බන්ධතාවය", phone: "0761393453", whatsapp: "94761393453", status: "active" },
+        { id: "c_sanjeeva_asa", name: "සංජීව මහතා (ASA)", role: "වැඩසටහන් සම්බන්ධතාවය", phone: "0761393453", whatsapp: "94761393453", status: "active" },
         { id: "c_nandani_amma", name: "නන්දනී අම්ම", role: "වැඩසටහන් සම්බන්ධතාවය", phone: "0774907510", whatsapp: "94774907510", status: "active" },
-        { id: "c_thilina", name: "තිළිණ", role: "වැඩසටහන් සම්බන්ධතාවය", phone: "0765641428", whatsapp: "94765641428", status: "active" },
-        { id: "c_gayan", name: "ගයාන්", role: "වැඩසටහන් සම්බන්ධතාවය", phone: "0770173387", whatsapp: "94770173387", status: "active" },
-        { id: "c_lakindu", name: "ලකිඳු", role: "නිවේදක — ධර්ම දේශනාව (Production Team)", phone: "0767884877", whatsapp: "94767884877", status: "active" },
-        { id: "c_madhupa", name: "මධුප", role: "Audio Check — මයික් සහ සවුන්ඩ් පරීක්ෂාව", phone: "0710708490", whatsapp: "94710708490", status: "active" }
+        { id: "c_thilina", name: "තිළිණ මහතා", role: "වැඩසටහන් සම්බන්ධතාවය", phone: "0765641428", whatsapp: "94765641428", status: "active" },
+        { id: "c_gayan", name: "ගයාන් මහතා", role: "වැඩසටහන් සම්බන්ධතාවය", phone: "0770173387", whatsapp: "94770173387", status: "active" },
+        { id: "c_lakindu", name: "ලකිඳු මහතා", role: "නිවේදක — ධර්ම දේශනාව (Production Team)", phone: "0767884877", whatsapp: "94767884877", status: "active" },
+        { id: "c_madhupa", name: "මධුප මහතා", role: "Audio Check — මයික් සහ සවුන්ඩ් පරීක්ෂාව", phone: "0710708490", whatsapp: "94710708490", status: "active" }
       ],
       sessions: [
         {
@@ -1552,6 +1608,7 @@
             { time: "12:00 AM – 5:30 PM", task: "පිරිත් මණ්ඩපය, ගොක්කොළ හා පහන් පැල", contacts: ["c_upul", "c_eranda"] },
             { time: "10:00 AM – 3:00 PM", task: "අසපුව වටා පිරිත් නූල් ඇදීම", contacts: ["c_anil"] },
             { time: "8:00 PM", task: "පිරිත සඳහා පිරිකර සැකසීම", contacts: ["c_lakshitha"] },
+            { time: "8:00 PM – 8:45 PM", task: "රාත්‍රී ආහාරය (පැමිණෙන පිරිස සඳහා)", contacts: ["c_sanjeeva"] },
             { time: "8:30 PM", task: "පුණ්‍යානුමෝදනාව සැකසීම සහ අමිත් මහතාට ලබාදීම", contacts: ["c_ranga", "c_amith"] },
             { time: "8:40 PM – 8:50 PM", task: "VIP කටයුතු", contacts: ["c_prasad"] },
             { time: "8:45 PM", task: "Audio Check — මයික් සහ සවුන්ඩ් පරීක්ෂාව", contacts: ["c_madhupa"] },
@@ -1679,9 +1736,9 @@
         { id: "t_ranga_seg2", seg: "seg2", sortISO: "2026-12-31T17:30:00", displayTime: "5:30 PM", title: "පුණ්‍යානුමෝදනාව සැකසීම සහ අමිත් මහතාට ලබාදීම", contacts: ["c_ranga", "c_amith"], started: false, completed: false, notes: "ධර්ම දේශනාවට පෙර අමිත් මහතාට භාරදීම", subItems: [] },
         {
           id: "t14", seg: "seg2", sortISO: "2026-12-31T17:45:00", displayTime: "5:45 PM",
-          title: "Production Team (On Location) — නිවේදක: ලකිඳු | නිෂ්පාදක: අමිත් | සහකාර: මහේෂ්", contacts: ["c_lakindu", "c_amith", "c_mahesh"], started: false, completed: false, notes: "",
+          title: "Production Team (On Location) — නිවේදක: ලකිඳු මහතා | නිෂ්පාදක: අමිත් | සහකාර: මහේෂ්", contacts: ["c_lakindu", "c_amith", "c_mahesh"], started: false, completed: false, notes: "",
           subItems: [
-            { label: "නිවේදක: ලකිඳු", done: false },
+            { label: "නිවේදක: ලකිඳු මහතා", done: false },
             { label: "නිෂ්පාදක: අමිත්", done: false },
             { label: "සහකාර: මහේෂ්", done: false }
           ]
@@ -1700,49 +1757,11 @@
         { id: "t15_c", seg: "seg2", sortISO: "2026-12-31T18:00:00", displayTime: "6:00 PM", title: "ධර්ම දේශනාවේදී ස්වාමීන් වහන්සේට මල් වට්ටිය ලබා දීම", contacts: ["c_mal_wattiya"], started: false, completed: false, notes: "", subItems: [] },
         { id: "t16", seg: "seg2", sortISO: "2026-12-31T18:15:00", displayTime: "6:15 PM", title: "පුණ්‍යානුමෝදනා වීඩියෝව ලැබීම", contacts: ["c_chamila"], started: false, completed: false, notes: "", subItems: [] },
         { id: "t_lakshitha_seg3", seg: "seg3", sortISO: "2026-12-31T20:00:00", displayTime: "8:00 PM", title: "පිරිත සඳහා පිරිකර සැකසීම", contacts: ["c_lakshitha"], started: false, completed: false, notes: "", subItems: [] },
+        {
+          id: "t28_dinner_visitors", seg: "seg3", sortISO: "2026-12-31T20:00:00", displayTime: "8:00 PM – 8:45 PM",
+          title: "රාත්‍රී ආහාරය (පැමිණෙන පිරිස සඳහා)", contacts: ["c_sanjeeva"], started: false, completed: false, notes: "", subItems: []
+        },
         { id: "t_ranga_seg3", seg: "seg3", sortISO: "2026-12-31T20:30:00", displayTime: "8:30 PM", title: "පුණ්‍යානුමෝදනාව සැකසීම සහ අමිත් මහතාට ලබාදීම", contacts: ["c_ranga", "c_amith"], started: false, completed: false, notes: "සෙත් පිරිත් සජ්ඣායනයට පෙර අමිත් මහතාට භාරදීම", subItems: [] },
-        { id: "t24", seg: "seg3", sortISO: "2026-12-31T20:40:00", displayTime: "8:40 PM – 8:50 PM", title: "VIP කටයුතු", contacts: ["c_prasad"], started: false, completed: false, notes: "", subItems: [] },
-        { id: "t25", seg: "seg3", sortISO: "2026-12-31T20:50:00", displayTime: "2026-12-31 8:50 PM", title: "දැහැත් වට්ටිය පූජා කර පිරිතට ආරාධනා කිරීම", contacts: ["c_director"], started: false, completed: false, notes: "", subItems: [] },
-        { id: "t25_b", seg: "seg3", sortISO: "2026-12-31T20:50:00", displayTime: "2026-12-31 8:50 PM", title: "ස්වාමීන් වහන්සේලා වැඩමවීම", contacts: ["c_sasindu", "c_thilina"], started: false, completed: false, notes: "", subItems: [] },
-        {
-          id: "t25_audio", seg: "seg3", sortISO: "2026-12-31T20:45:00", displayTime: "2026-12-31 8:45 PM",
-          title: "Audio Check — මයික් සහ සවුන්ඩ් පරීක්ෂාව (සෙත් පිරිත් සජ්ඣායනය)", contacts: ["c_madhupa"], started: false, completed: false, notes: "",
-          subItems: [
-            { label: "මයික් (Mic) ඕකේද?", done: false },
-            { label: "සවුන්ඩ් (Sound) ඕකේද?", done: false }
-          ]
-        },
-        { id: "t6_b", seg: "seg1", sortISO: "2026-12-31T15:55:00", displayTime: "3:55 PM", title: "ස්වාමීන් වහන්සේලා වැඩමවීම", contacts: [], started: false, completed: false, notes: "", subItems: [] },
-        {
-          id: "t13", seg: "seg2", sortISO: "2026-12-31T17:30:00", displayTime: "5:30 PM",
-          title: "දැහැත් වට්ටිය, මල් වට්ටිය හා පිරිකර", contacts: ["c_pathum"], started: false, completed: false, notes: "",
-          subItems: [
-            { label: "දැහැත් වට්ටිය", done: false },
-            { label: "මල් වට්ටිය", done: false },
-            { label: "පිරිකර", done: false }
-          ]
-        },
-        {
-          id: "t14", seg: "seg2", sortISO: "2026-12-31T17:45:00", displayTime: "5:45 PM",
-          title: "Production Team (On Location) — නිවේදක: ලකිඳු | නිෂ්පාදක: අමිත් | සහකාර: මහේෂ්", contacts: ["c_lakindu", "c_amith", "c_mahesh"], started: false, completed: false, notes: "",
-          subItems: [
-            { label: "නිවේදක: ලකිඳු", done: false },
-            { label: "නිෂ්පාදක: අමිත්", done: false },
-            { label: "සහකාර: මහේෂ්", done: false }
-          ]
-        },
-        {
-          id: "t14_audio", seg: "seg2", sortISO: "2026-12-31T17:30:00", displayTime: "5:30 PM",
-          title: "Audio Check — මයික් සහ සවුන්ඩ් පරීක්ෂාව (ධර්ම දේශනාව)", contacts: [], started: false, completed: false, notes: "",
-          subItems: [
-            { label: "මයික් (Mic) ඕකේද?", done: false },
-            { label: "සවුන්ඩ් (Sound) ඕකේද?", done: false }
-          ]
-        },
-        { id: "t15", seg: "seg2", sortISO: "2026-12-31T17:50:00", displayTime: "5:50 PM", title: "දැහැත් වට්ටිය පූජා කර දේශනාවට ආරාධනා කිරීම", contacts: ["c_dharma_inv"], started: false, completed: false, notes: "", subItems: [] },
-        { id: "t15_b", seg: "seg2", sortISO: "2026-12-31T17:55:00", displayTime: "5:55 PM", title: "ස්වාමීන් වහන්සේලා වැඩමවීම", contacts: ["c_sasindu", "c_thilina"], started: false, completed: false, notes: "", subItems: [] },
-        { id: "t15_c", seg: "seg2", sortISO: "2026-12-31T18:00:00", displayTime: "6:00 PM", title: "ධර්ම දේශනාවේදී ස්වාමීන් වහන්සේට මල් වට්ටිය ලබා දීම", contacts: ["c_mal_wattiya"], started: false, completed: false, notes: "", subItems: [] },
-        { id: "t16", seg: "seg2", sortISO: "2026-12-31T18:15:00", displayTime: "6:15 PM", title: "පුණ්‍යානුමෝදනා වීඩියෝව ලැබීම", contacts: ["c_chamila"], started: false, completed: false, notes: "", subItems: [] },
         { id: "t24", seg: "seg3", sortISO: "2026-12-31T20:40:00", displayTime: "8:40 PM – 8:50 PM", title: "VIP කටයුතු", contacts: ["c_prasad"], started: false, completed: false, notes: "", subItems: [] },
         { id: "t25", seg: "seg3", sortISO: "2026-12-31T20:50:00", displayTime: "2026-12-31 8:50 PM", title: "දැහැත් වට්ටිය පූජා කර පිරිතට ආරාධනා කිරීම", contacts: ["c_director"], started: false, completed: false, notes: "", subItems: [] },
         { id: "t25_b", seg: "seg3", sortISO: "2026-12-31T20:50:00", displayTime: "2026-12-31 8:50 PM", title: "ස්වාමීන් වහන්සේලා වැඩමවීම", contacts: ["c_sasindu", "c_thilina"], started: false, completed: false, notes: "", subItems: [] },
@@ -1814,6 +1833,8 @@
     let isMasterMode = false;
     let activeTab = "agenda";
     let simulatedTimeISO = "";
+    let agendaView = "session"; // "session" | "time"
+    let agendaSegFilter = "all";
     let checklistView = "time"; // "time" | "session"
     let checklistStatusFilter = "all"; // "all" | "pending" | "started" | "done"
     let checklistSegFilter = "all";
@@ -1976,7 +1997,7 @@
           console.warn("Legacy recovery scan skipped:", recErr);
         }
 
-        // Safety Guarantee: Preserve all 14 confirmed default phone numbers & append missing default contacts
+        // Safety Guarantee: Preserve all confirmed default phone numbers & append missing default contacts
         DEFAULT_STATE.contacts.forEach(defC => {
           const existing = state.contacts.find(c => c.id === defC.id);
           if (!existing) {
@@ -1986,6 +2007,18 @@
             existing.whatsapp = defC.whatsapp;
             existing.status = "active";
           }
+        });
+
+        // Update specific contact names to include "මහතා"
+        const nameUpdates = {
+          c_thilina: "තිළිණ මහතා",
+          c_sanjeeva_asa: "සංජීව මහතා (ASA)",
+          c_lakindu: "ලකිඳු මහතා",
+          c_gayan: "ගයාන් මහතා",
+          c_madhupa: "මධුප මහතා"
+        };
+        state.contacts.forEach(c => {
+          if (nameUpdates[c.id]) c.name = nameUpdates[c.id];
         });
 
         // Safe migration: append missing default tasks & default subItems without overwriting user progress
@@ -2015,6 +2048,11 @@
             if (t.id === "t25_audio") t.title = "Audio Check — Mic & Sound (සෙත් පිරිත් සජ්ඣායනය)";
             if (!Array.isArray(t.contacts) || t.contacts.length === 0) t.contacts = ["c_madhupa"];
           }
+          if (t.id === "t28_dinner_visitors") {
+            t.contacts = ["c_sanjeeva"];
+            t.sortISO = "2026-12-31T20:00:00";
+            t.displayTime = "8:00 PM – 8:45 PM";
+          }
         });
 
         // Safe migration: ensure seg2 includes the 6:00 PM මල් වට්ටිය duty if missing
@@ -2035,7 +2073,7 @@
           }
         }
 
-        // Safe migration: ensure seg3 includes මල් පැල / එළියේ මල් පැල සෑදීම duty first (after coordinator)
+        // Safe migration: ensure seg3 includes මල් පැල and රාත්‍රී ආහාරය (පැමිණෙන පිරිස සඳහා)
         const seg3 = state.sessions.find(s => s.id === "seg3");
         if (seg3 && Array.isArray(seg3.duties)) {
           const hasMalPalaDuty = seg3.duties.some(d =>
@@ -2047,9 +2085,19 @@
             seg3.duties.splice(1, 0, newDuty);
           }
           // Remove old Sinhala duplicate Dinner / Snack entries if English ones exist
-          seg3.duties = seg3.duties.filter(d =>
-            !(d.task && (d.task.includes("ප්‍රඩක්ෂන් ටීම් ඩිනර්") || d.task.includes("ස්නැක්")))
-          );
+          const visitorDinnerDuty = seg3.duties.find(d => d.task && d.task.includes("රාත්‍රී ආහාරය"));
+          if (!visitorDinnerDuty) {
+            const dinnerIdx = seg3.duties.findIndex(d => d.task && d.task.includes("පුණ්‍යානුමෝදනාව"));
+            const visitorDinner = { time: "8:00 PM – 8:45 PM", task: "රාත්‍රී ආහාරය (පැමිණෙන පිරිස සඳහා)", contacts: ["c_sanjeeva"] };
+            if (dinnerIdx >= 0) {
+              seg3.duties.splice(dinnerIdx, 0, visitorDinner);
+            } else {
+              seg3.duties.push(visitorDinner);
+            }
+          } else {
+            visitorDinnerDuty.time = "8:00 PM – 8:45 PM";
+            visitorDinnerDuty.contacts = ["c_sanjeeva"];
+          }
           if (!seg3.duties.some(d => d.task && d.task.includes("Production Team Dinner"))) {
             seg3.duties.push({ time: "9:30 PM", task: "Production Team Dinner", contacts: ["c_amith"] });
           }
@@ -2268,6 +2316,64 @@
       return { state: "completed", progress: 100 };
     }
 
+    function parseTimeToMinutes(timeStr) {
+      const m = String(timeStr || "").trim().match(/(\d{1,2}):(\d{2})\s*(AM|PM)/i);
+      if (!m) return null;
+      let h = parseInt(m[1], 10);
+      const mins = parseInt(m[2], 10);
+      const ap = m[3].toUpperCase();
+      if (ap === "PM" && h !== 12) h += 12;
+      if (ap === "AM" && h === 12) h = 0;
+      return h * 60 + mins;
+    }
+
+    function parseDutyDateRange(duty, session) {
+      const raw = String(duty.time || "").trim();
+      if (!raw) return null;
+      const baseDate = session && session.startISO ? session.startISO.slice(0, 10) : "2026-12-31";
+      const makeDate = (dateStr, mins) => {
+        const d = new Date(`${dateStr}T00:00:00`);
+        d.setHours(Math.floor(mins / 60), mins % 60, 0, 0);
+        return d;
+      };
+
+      // Handle ranges like "12:00 AM – 3:30 PM (End 5:30 PM)" or "9:00 PM – 5:00 AM"
+      const parts = raw.split(/\s*[–-]\s*/);
+      const startMins = parseTimeToMinutes(parts[0]);
+      if (startMins === null) return null;
+      let startDateStr = baseDate;
+      if (session && session.id === "seg3" && startMins < 360 && !raw.includes("12:00 AM")) {
+        startDateStr = "2027-01-01";
+      }
+      const startDate = makeDate(startDateStr, startMins);
+
+      let endDate = null;
+      const endMatch = raw.match(/End\s+(\d{1,2}:\d{2}\s*(?:AM|PM))/i);
+      if (endMatch) {
+        const em = parseTimeToMinutes(endMatch[1]);
+        if (em !== null) endDate = makeDate(startDateStr, em);
+      } else if (parts.length > 1) {
+        const em = parseTimeToMinutes(parts[1]);
+        if (em !== null) {
+          endDate = makeDate(startDateStr, em);
+          if (endDate.getTime() < startDate.getTime()) {
+            endDate.setDate(endDate.getDate() + 1);
+          }
+        }
+      }
+      if (!endDate) {
+        endDate = new Date(startDate.getTime() + 15 * 60 * 1000);
+      }
+      return { start: startDate, end: endDate };
+    }
+
+    function isDutyLiveNow(duty, session, nowDate) {
+      const range = parseDutyDateRange(duty, session);
+      if (!range) return false;
+      const nowMs = nowDate.getTime();
+      return nowMs >= range.start.getTime() && nowMs <= range.end.getTime();
+    }
+
     /* =========================================================================
        SHARED CONTACT ACTION BUTTONS RENDERER
        ========================================================================= */
@@ -2319,16 +2425,95 @@
       const container = document.getElementById("agendaList");
       const now = getCurrentDate();
 
+      // Render segment selector pills (visible in both Viewer & Master Mode)
+      const segRow = document.getElementById("agendaSegFilterRow");
+      if (segRow) {
+        const pills = [
+          `<button class="chip ${agendaSegFilter === "all" ? "active" : ""}" data-aseg="all" type="button">සියල්ල (All)</button>`
+        ];
+        appState.sessions.forEach((s, idx) => {
+          const shortTitle = `S${idx + 1}: ${s.title.length > 22 ? s.title.slice(0, 22) + "…" : s.title}`;
+          pills.push(
+            `<button class="chip ${agendaSegFilter === s.id ? "active" : ""}" data-aseg="${escapeHTML(s.id)}" type="button">${escapeHTML(shortTitle)}</button>`
+          );
+        });
+        segRow.innerHTML = pills.join("");
+        segRow.querySelectorAll(".chip").forEach(btn => {
+          btn.addEventListener("click", () => {
+            agendaSegFilter = btn.dataset.aseg;
+            renderAgenda();
+          });
+        });
+      }
+
       if (!appState.sessions.length) {
         container.innerHTML = `<div class="empty-state">වැඩසටහන් කිසිවක් නොමැත.</div>`;
         return;
       }
 
-      container.innerHTML = appState.sessions.map(session => {
+      // Filter by selected segment
+      let sessionsToShow = appState.sessions.filter(s => agendaSegFilter === "all" || s.id === agendaSegFilter);
+
+      // Flat chronological timeline view
+      if (agendaView === "time") {
+        const items = [];
+        sessionsToShow.forEach(s => {
+          (s.duties || []).forEach(duty => {
+            if (!duty.time) return;
+            const range = parseDutyDateRange(duty, s);
+            const sortMs = range ? range.start.getTime() : new Date(s.startISO).getTime();
+            items.push({ session: s, duty, sortMs, live: isDutyLiveNow(duty, s, now) });
+          });
+        });
+        items.sort((a, b) => a.sortMs - b.sortMs);
+        if (!items.length) {
+          container.innerHTML = `<div class="empty-state">මෙම සෙග්මන්ට් එකට වෙලාව අනුව කාර්යයන් නොමැත.</div>`;
+          return;
+        }
+        container.innerHTML = items.map(item => {
+          const segColorClass = ["seg1", "seg2", "seg3", "seg4", "seg5"].includes(item.session.id)
+            ? `seg-color-${item.session.id}`
+            : "seg-color-other";
+          const contactsHTML = (item.duty.contacts || []).map(cid => renderContactRowHTML(cid)).join("");
+          return `
+            <div class="duty-item ${item.live ? "duty-live" : ""}" style="margin-bottom:10px;">
+              <div class="duty-top">
+                <span class="seg-badge ${segColorClass}">${escapeHTML(item.session.title)}</span>
+                <span class="time-chip">⏰ ${escapeHTML(item.duty.time)}</span>
+                ${item.live ? `<span class="duty-live-badge">🟡 දැන් සිදුවෙමින් පවතී</span>` : ""}
+              </div>
+              <span class="duty-task">${escapeHTML(item.duty.task)}</span>
+              <div class="duty-contacts">${contactsHTML}</div>
+            </div>
+          `;
+        }).join("");
+        return;
+      }
+
+      // When viewing All sessions, bring LIVE NOW sessions to the top, then prep-active
+      if (agendaSegFilter === "all") {
+        sessionsToShow = [...sessionsToShow].sort((a, b) => {
+          const sa = getSessionStatus(a, now).state;
+          const sb = getSessionStatus(b, now).state;
+          const aPrep = (a.duties || []).some(d => isDutyLiveNow(d, a, now));
+          const bPrep = (b.duties || []).some(d => isDutyLiveNow(d, b, now));
+          const rank = (st, prep) => st === "live" ? 0 : (prep ? 1 : (st === "upcoming" ? 2 : 3));
+          return rank(sa, aPrep) - rank(sb, bPrep);
+        });
+      }
+
+      container.innerHTML = sessionsToShow.map(session => {
         const statusInfo = getSessionStatus(session, now);
+        const hasLiveDuty = (session.duties || []).some(d => isDutyLiveNow(d, session, now));
+        const cardStateClass = statusInfo.state === "live"
+          ? "status-live"
+          : (hasLiveDuty ? "status-prep-active" : `status-${statusInfo.state}`);
+
         let badgeHTML = "";
         if (statusInfo.state === "live") {
           badgeHTML = `<span class="status-badge badge-live">🔴 LIVE NOW</span>`;
+        } else if (hasLiveDuty) {
+          badgeHTML = `<span class="status-badge badge-upcoming" style="border-color:#F59E0B;">🟡 සූදානම් කිරීම් සිදුවෙමින්</span>`;
         } else if (statusInfo.state === "completed") {
           badgeHTML = `<span class="status-badge badge-completed">✅ Completed</span>`;
         } else {
@@ -2351,16 +2536,21 @@
 
         const dutiesHTML = (session.duties || []).map((duty, idx) => {
           const isCoord = idx === 0 && !duty.time;
+          const isLiveDuty = isDutyLiveNow(duty, session, now);
           const timeChipHTML = duty.time
             ? `<span class="time-chip">⏰ ${escapeHTML(duty.time)}</span>`
+            : "";
+          const liveBadgeHTML = isLiveDuty
+            ? `<span class="duty-live-badge">🟡 දැන් සිදුවෙමින් පවතී</span>`
             : "";
 
           const contactsHTML = (duty.contacts || []).map(cid => renderContactRowHTML(cid)).join("");
 
           return `
-            <div class="duty-item ${isCoord ? "coordinator-duty" : ""}">
+            <div class="duty-item ${isCoord ? "coordinator-duty" : ""} ${isLiveDuty ? "duty-live" : ""}">
               <div class="duty-top">
                 ${timeChipHTML}
+                ${liveBadgeHTML}
                 <span class="duty-task">${escapeHTML(duty.task)}</span>
               </div>
               <div class="duty-contacts">
@@ -2393,7 +2583,7 @@
           : "";
 
         return `
-          <article class="session-card status-${statusInfo.state}">
+          <article class="session-card ${cardStateClass}">
             <div class="session-header">
               <div class="session-header-top">
                 <h2 class="session-title">${escapeHTML(session.title)}</h2>
@@ -3448,6 +3638,20 @@
       document.getElementById("shareLinkChecklistBtn").addEventListener("click", shareHandler);
 
       document.getElementById("addSessionBtn").addEventListener("click", () => openSessionModal(null));
+
+      document.getElementById("agendaViewSessionBtn").addEventListener("click", () => {
+        agendaView = "session";
+        document.getElementById("agendaViewSessionBtn").classList.add("active");
+        document.getElementById("agendaViewTimeBtn").classList.remove("active");
+        renderAgenda();
+      });
+
+      document.getElementById("agendaViewTimeBtn").addEventListener("click", () => {
+        agendaView = "time";
+        document.getElementById("agendaViewTimeBtn").classList.add("active");
+        document.getElementById("agendaViewSessionBtn").classList.remove("active");
+        renderAgenda();
+      });
 
       document.getElementById("backupJsonBtn").addEventListener("click", backupJSON);
       document.getElementById("restoreJsonBtn").addEventListener("click", () => document.getElementById("restoreJsonInput").click());
