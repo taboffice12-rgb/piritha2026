@@ -1521,8 +1521,8 @@
     const MASTER_EMAIL = "shraddhatv@gmail.com";
     const MASTER_PASS_KEY = "piritha2026_master_password";
     const DEFAULT_MASTER_PASSWORD = "1072";
-    const STORAGE_KEY = "piritha2026_state_v5";
-    const LEGACY_STORAGE_KEYS = ["piritha2026_state_v4", "piritha2026_state_v3", "piritha2026_state_v2", "piritha2026_state_v1", "piritha2026_data", "piritha_2026_state", "pirithaState"];
+    const STORAGE_KEY = "piritha2026_state_v6";
+    const LEGACY_STORAGE_KEYS = ["piritha2026_state_v5", "piritha2026_state_v4", "piritha2026_state_v3", "piritha2026_state_v2", "piritha2026_state_v1", "piritha2026_data", "piritha_2026_state", "pirithaState"];
     const MASTER_SESSION_KEY = "piritha2026_master_unlocked";
 
     const DEFAULT_STATE = {
@@ -1548,7 +1548,7 @@
         { id: "c_dharma_inv", name: "ආරාධනා කණ්ඩායම", role: "ධර්ම දේශනාවට දැහැත් වට්ටිය පූජා කර ආරාධනා කිරීම", phone: "", whatsapp: "", status: "missing" },
         { id: "c_director", name: "අධ්‍යක්ෂ මණ්ඩලය", role: "පිරිතට දැහැත් වට්ටිය පූජා කර ආරාධනා කිරීම", phone: "", whatsapp: "", status: "missing" },
         { id: "c_mal_wattiya", name: "මල් වට්ටිය ලබා දෙන කණ්ඩායම / පුද්ගලයා", role: "ධර්ම දේශනාවේදී ස්වාමීන් වහන්සේට මල් වට්ටිය ලබා දීම", phone: "", whatsapp: "", status: "missing" },
-        { id: "c_eranda", name: "එරන්ද මහතා", role: "පිරිත — මල් පැල / එළියේ මල් පැල සෑදීම", phone: "0702028793", whatsapp: "94702028793", status: "active" },
+        { id: "c_eranda", name: "එරන්ද මහතා", role: "පිරිත — පහන් පැල / එළියේ පහන් පැල සෑදීම", phone: "0702028793", whatsapp: "94702028793", status: "active" },
         { id: "c_sanjeeva_asa", name: "සංජීව මහතා (ASA)", role: "වැඩසටහන් සම්බන්ධතාවය", phone: "0761393453", whatsapp: "94761393453", status: "active" },
         { id: "c_nandani_amma", name: "නන්දනී අම්ම", role: "වැඩසටහන් සම්බන්ධතාවය", phone: "0774907510", whatsapp: "94774907510", status: "active" },
         { id: "c_thilina", name: "තිළිණ මහතා", role: "වැඩසටහන් සම්බන්ධතාවය", phone: "0765641428", whatsapp: "94765641428", status: "active" },
@@ -1604,7 +1604,7 @@
           endISO: "2027-01-01T05:00:00",
           duties: [
             { time: "", task: "සම්බන්ධීකරණය", contacts: ["c_nayana"] },
-            { time: "12:00 AM – 5:30 PM", task: "මල් පැල / එළියේ මල් පැල සෑදීම", contacts: ["c_upul", "c_eranda"] },
+            { time: "12:00 AM – 5:30 PM", task: "පහන් පැල / එළියේ පහන් පැල සෑදීම", contacts: ["c_upul", "c_eranda"] },
             { time: "12:00 AM – 5:30 PM", task: "පිරිත් මණ්ඩපය, ගොක්කොළ හා පහන් පැල", contacts: ["c_upul", "c_eranda"] },
             { time: "10:00 AM – 3:00 PM", task: "අසපුව වටා පිරිත් නූල් ඇදීම", contacts: ["c_anil"] },
             { time: "8:00 PM", task: "පිරිත සඳහා පිරිකර සැකසීම", contacts: ["c_lakshitha"] },
@@ -1657,7 +1657,7 @@
             { label: "පසුතලය", done: false }
           ]
         },
-        { id: "t20", seg: "seg3", sortISO: "2026-12-31T00:00:00", displayTime: "12:00 AM – 5:30 PM", title: "මල් පැල / එළියේ මල් පැල සෑදීම", contacts: ["c_upul", "c_eranda"], started: false, completed: false, notes: "", subItems: [] },
+        { id: "t20", seg: "seg3", sortISO: "2026-12-31T00:00:00", displayTime: "12:00 AM – 5:30 PM", title: "පහන් පැල / එළියේ පහන් පැල සෑදීම", contacts: ["c_upul", "c_eranda"], started: false, completed: false, notes: "", subItems: [] },
         {
           id: "t21", seg: "seg3", sortISO: "2026-12-31T00:00:00", displayTime: "12:00 AM – 5:30 PM",
           title: "පිරිත් මණ්ඩපය, ගොක්කොළ හා පහන් පැල", contacts: ["c_upul", "c_eranda"], started: false, completed: false, notes: "",
@@ -2019,15 +2019,8 @@
         };
         state.contacts.forEach(c => {
           if (nameUpdates[c.id]) c.name = nameUpdates[c.id];
-        });
-
-        // Safe migration: append missing default tasks & default subItems without overwriting user progress
-        DEFAULT_STATE.tasks.forEach(defT => {
-          const existingTask = state.tasks.find(t => t.id === defT.id);
-          if (!existingTask) {
-            state.tasks.push(deepClone(defT));
-          } else if (!Array.isArray(existingTask.subItems) || (existingTask.subItems.length === 0 && defT.subItems && defT.subItems.length > 0)) {
-            existingTask.subItems = deepClone(defT.subItems);
+          if (c.id === "c_eranda" && c.role && c.role.includes("මල් පැල")) {
+            c.role = c.role.replace(/මල් පැල/g, "පහන් පැල");
           }
         });
 
@@ -2045,8 +2038,9 @@
               { label: "Sound", done: Boolean(t.subItems && t.subItems[1] && t.subItems[1].done) }
             ];
             if (t.id === "t14_audio") t.title = "Audio Check — Mic & Sound (ධර්ම දේශනාව)";
-            if (t.id === "t25_audio") t.title = "Audio Check — Mic & Sound (සෙත් පිරිත් සජ්ඣායනය)";
-            if (!Array.isArray(t.contacts) || t.contacts.length === 0) t.contacts = ["c_madhupa"];
+          }
+          if (t.id === "t20" && t.title && t.title.includes("මල් පැල")) {
+            t.title = t.title.replace(/මල් පැල/g, "පහන් පැල");
           }
           if (t.id === "t28_dinner_visitors") {
             t.contacts = ["c_sanjeeva"];
@@ -2072,16 +2066,19 @@
             }
           }
         }
-
-        // Safe migration: ensure seg3 includes මල් පැල and රාත්‍රී ආහාරය (පැමිණෙන පිරිස සඳහා)
+        // Safe migration: ensure seg3 includes පහන් පැල and රාත්‍රී ආහාරය (පැමිණෙන පිරිස සඳහා)
         const seg3 = state.sessions.find(s => s.id === "seg3");
         if (seg3 && Array.isArray(seg3.duties)) {
-          const hasMalPalaDuty = seg3.duties.some(d =>
+          const malPalaDuty = seg3.duties.find(d => d.task && d.task.includes("මල් පැල"));
+          if (malPalaDuty) {
+            malPalaDuty.task = malPalaDuty.task.replace(/මල් පැල/g, "පහන් පැල");
+          }
+          const hasPahanPalaDuty = seg3.duties.some(d =>
             (Array.isArray(d.contacts) && d.contacts.includes("c_eranda")) ||
-            (d.task && d.task.includes("මල් පැල"))
+            (d.task && d.task.includes("පහන් පැල"))
           );
-          if (!hasMalPalaDuty) {
-            const newDuty = { time: "12:00 AM – 5:30 PM", task: "මල් පැල / එළියේ මල් පැල සෑදීම", contacts: ["c_upul", "c_eranda"] };
+          if (!hasPahanPalaDuty) {
+            const newDuty = { time: "12:00 AM – 5:30 PM", task: "පහන් පැල / එළියේ පහන් පැල සෑදීම", contacts: ["c_upul", "c_eranda"] };
             seg3.duties.splice(1, 0, newDuty);
           }
           // Remove old Sinhala duplicate Dinner / Snack entries if English ones exist
@@ -2131,7 +2128,7 @@
       if (forcedView) {
         isMasterMode = false;
       } else {
-        isMasterMode = sessionStorage.getItem(MASTER_SESSION_KEY) === "true";
+        isMasterMode = localStorage.getItem(MASTER_SESSION_KEY) === "true";
       }
       applyModeUI();
     }
@@ -2280,7 +2277,7 @@
 
     function unlockMasterMode() {
       isMasterMode = true;
-      sessionStorage.setItem(MASTER_SESSION_KEY, "true");
+      localStorage.setItem(MASTER_SESSION_KEY, "true");
       closeModal();
       applyModeUI();
       showToast("🔓 Master Coordinator Mode unlocked!");
@@ -3607,7 +3604,7 @@
       document.getElementById("modeToggleBtn").addEventListener("click", () => {
         if (isMasterMode) {
           isMasterMode = false;
-          sessionStorage.removeItem(MASTER_SESSION_KEY);
+          localStorage.removeItem(MASTER_SESSION_KEY);
           applyModeUI();
           showToast("🔒 Viewer Mode වෙත මාරු විය.");
         } else {
